@@ -33,7 +33,7 @@ Vue.createApp({
   },
   methods: {
     connectSocket() {
-      this.socket = new WebSocket("ws://localhost:3000");
+      this.socket = new WebSocket("wss://localhost:3000");
       this.socket.addEventListener("message", (message) => {
         this.socketReceive(message);
       });
