@@ -134,8 +134,12 @@ wss.on("connection", function (ws) {
   ws.send(
     JSON.stringify({
       action: "init",
-      auctions: auctions,
+      auctions,
     })
+  );
+  console.log(
+    "Sent init to new client:",
+    auctions.map((a) => ({ id: a.id, status: a.status }))
   );
 
   ws.on("message", function message(data) {
@@ -190,7 +194,8 @@ wss.on("connection", function (ws) {
     if (message.action === "endAuction" && message.adminKey === "yasli") {
       const auction = auctions.find((a) => a.id === message.auctionId);
       if (auction && auction.status === "active") {
-        auction.active = false;
+        auction.status = "ended";
+        auction.endTime = null; // Clear end time
         broadcast({
           action: "auctionEnded",
           auctionId: auction.id,
@@ -238,6 +243,7 @@ setInterval(() => {
       now >= auction.endTime
     ) {
       auction.status = "ended";
+      auction.endTime = null; // Clear end time
       broadcast({
         action: "auctionEnded",
         auctionId: auction.id,

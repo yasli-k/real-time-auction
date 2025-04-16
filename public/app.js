@@ -71,6 +71,7 @@ Vue.createApp({
         const auction = this.auctions.find((a) => a.id === data.auctionId);
         if (auction) {
           auction.status = "ended";
+          auction.endTime = null; // Clear end time
           this.timeLeft = "Ended"; // Stop timer display
           console.log(
             "Auction ended:",
@@ -209,7 +210,9 @@ Vue.createApp({
     //Update timer based on auction status
     startTimer() {
       setInterval(() => {
-        if (
+        if (this.currentAuction.status === "ended") {
+          this.timeLeft = "Ended"; // Change: Ensure ended auctions show as ended
+        } else if (
           this.currentAuction.status === "active" &&
           this.currentAuction.endTime
         ) {
@@ -224,8 +227,6 @@ Vue.createApp({
           }
         } else if (this.currentAuction.status === "pending") {
           this.timeLeft = "Waiting to Start";
-        } else {
-          this.timeLeft = "Ended";
         }
       }, 1000); // Update every second
     },
