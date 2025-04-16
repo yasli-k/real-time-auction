@@ -17,6 +17,7 @@
   "homepage": "https://github.com/se4200/s25-websocket-yasli-k#readme",
   "description": "",
   "dependencies": {
-    "express": "^5.1.0"
+    "express": "^5.1.0",
+    "ws": "^8.18.0"
   }
 }
