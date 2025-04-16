@@ -156,7 +156,11 @@ wss.on("connection", function (ws) {
 
     if (message.action === "placeBid") {
       const auction = auctions.find((a) => a.id === message.auctionId);
-      if (auction && auction.active && message.bid > auction.currentBid) {
+      if (
+        auction &&
+        auction.status === "active" &&
+        message.bid > auction.currentBid
+      ) {
         auction.currentBid = message.bid;
         auction.highestBidder = message.bidderName;
 
@@ -185,7 +189,7 @@ wss.on("connection", function (ws) {
     //Admin manually ends auction, must check key and notify winner
     if (message.action === "endAuction" && message.adminKey === "yasli") {
       const auction = auctions.find((a) => a.id === message.auctionId);
-      if (auction && auction.active) {
+      if (auction && auction.status === "active") {
         auction.active = false;
         broadcast({
           action: "auctionEnded",
@@ -228,8 +232,12 @@ wss.on("connection", function (ws) {
 setInterval(() => {
   const now = Date.now();
   auctions.forEach((auction) => {
-    if (auction.active && now >= auction.endTime) {
-      auction.active = false;
+    if (
+      auction.status === "active" &&
+      auction.endTime &&
+      now >= auction.endTime
+    ) {
+      auction.status = "ended";
       broadcast({
         action: "auctionEnded",
         auctionId: auction.id,
@@ -237,15 +245,17 @@ setInterval(() => {
         finalBid: auction.currentBid,
       });
       // Notify winner directly
-      const winner = bidders.find((b) => b.name === auction.highestBidder);
-      if (winner) {
-        winner.socket.send(
-          JSON.stringify({
-            action: "youWon",
-            item: auction.item,
-            finalBid: auction.currentBid,
-          })
-        );
+      if (auction.highestBidder) {
+        const winner = bidders.find((b) => b.name === auction.highestBidder);
+        if (winner && winner.socket.readyState === WebSocket.OPEN) {
+          winner.socket.send(
+            JSON.stringify({
+              action: "youWon",
+              item: auction.item,
+              finalBid: auction.currentBid,
+            })
+          );
+        }
       }
     }
   });

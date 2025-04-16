@@ -4,6 +4,7 @@ body {
   padding: 20px;
   background-color: #f5f1e9;
   text-align: center;
+  box-sizing: border-box;
 }
 
 #app {
@@ -20,6 +21,9 @@ body {
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease;
   width: 100%;
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .auction img {
@@ -58,6 +62,7 @@ button:hover {
   position: relative;
   overflow: hidden;
   padding: 0 50px;
+  margin: 0 auto;
 }
 
 .nav-btn {
@@ -136,10 +141,22 @@ p {
 }
 
 @media (max-width: 600px) {
-  .nav-btn {
-    width: 70px;
+  body {
+    padding: 10px;
   }
   .slider {
-    padding: 0 40px;
+    padding: 0 60px;
+  }
+  .auction {
+    padding: 10px;
+    margin: 10px auto;
+  }
+  .nav-btn {
+    width: 50px;
+    font-size: 0.8em;
+  }
+  input,
+  button {
+    max-width: 100%;
   }
 }

@@ -53,6 +53,7 @@ Vue.createApp({
         if (auction) {
           auction.currentBid = data.currentBid;
           auction.highestBidder = data.highestBidder;
+          console.log("bid updated for auction:", auction);
         }
       }
       //Start timer when auction begins
@@ -61,6 +62,7 @@ Vue.createApp({
         if (auction) {
           auction.status = "active";
           auction.endTime = data.endTime;
+          console.log("Auction started:", auction.item);
         }
       }
 
@@ -68,8 +70,14 @@ Vue.createApp({
       if (data.action === "auctionEnded") {
         const auction = this.auctions.find((a) => a.id === data.auctionId);
         if (auction) {
-          auction.active = false;
+          auction.status = "ended";
           this.timeLeft = "Ended"; // Stop timer display
+          console.log(
+            "Auction ended:",
+            auction.item,
+            "Winner:",
+            auction.highestBidder
+          );
           if (this.isAdmin) {
             this.winMessage = `Auction for ${auction.item} ended! Winner: ${
               auction.highestBidder || "None"
@@ -83,6 +91,7 @@ Vue.createApp({
       if (data.action === "youWon") {
         alert(`Congratulations! You won ${data.item} for $${data.finalBid}!`);
         this.winMessage = `You won ${data.item} for $${data.finalBid}!`;
+        console.log("Winner notified:", data.item);
         setTimeout(() => (this.winMessage = ""), 5000);
       }
 
@@ -99,7 +108,9 @@ Vue.createApp({
         );
         this.isAdmin = this.adminKey === "yasli"; // Check if admin
         this.joined = true;
-        // Set up touch listeners after joining, when slider should be visible
+        localStorage.setItem("bidderName", this.bidderName);
+        localStorage.setItem("adminKey", this.adminKey);
+        localStorage.setItem("joined", "true");
         this.$nextTick(() => {
           this.setupTouchListeners();
           this.startTimer();
@@ -117,6 +128,7 @@ Vue.createApp({
           })
         );
         this.bidAmount = "";
+        console.log("Bid placed:", this.bidAmount, "on auction:", auctionId);
       }
     },
     //Admin starts auction with confirmation
@@ -138,7 +150,10 @@ Vue.createApp({
     },
     //Admin manually ends the auction
     endAuction(auctionId) {
-      if (this.isAdmin) {
+      if (
+        this.isAdmin &&
+        confirm(`End auction for ${this.currentAuction.item}?`)
+      ) {
         this.socket.send(
           JSON.stringify({
             action: "endAuction",
@@ -146,6 +161,7 @@ Vue.createApp({
             adminKey: "yasli",
           })
         );
+        console.log("End auction requested for:", auctionId); // Debug
       }
     },
 

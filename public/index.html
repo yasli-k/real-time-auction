@@ -31,10 +31,8 @@
           <div class="auction">
             <img :src="currentAuction.imageUrl" :alt="currentAuction.item" />
             <h3>{{ currentAuction.item }}</h3>
-            <p>{{ currentAuction.description }}</p>
-            <p class="description">
-              Current Bid: ${{ currentAuction.currentBid }}
-            </p>
+            <p class="description">{{ currentAuction.description }}</p>
+            <p>Current Bid: ${{ currentAuction.currentBid }}</p>
             <p>
               Highest Bidder:
               <span id="highestBidder"
