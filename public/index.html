@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Real-Time Auction</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div v-if="!joined">
+        <h2>Join the Auction</h2>
+        <input v-model="bidderName" placeholder="Enter your name" />
+        <input v-model="adminKey" placeholder="Admin key (optional)" />
+        <button @click="joinAuction">Join</button>
+      </div>
+      <div v-else>
+        <h2>Live Auction</h2>
+        <p class="status">Bidders online: {{ totalBidders }}</p>
+        <p v-if="winMessage" class="win-message">{{ winMessage }}</p>
+
+        <div v-if="auctions.length > 0" class="slider">
+          <button
+            class="nav-btn prev"
+            @click="prevAuction"
+            :disabled="currentIndex === 0"
+          >
+            Previous
+          </button>
+
+          <div class="auction">
+            <img :src="currentAuction.imageUrl" :alt="currentAuction.item" />
+            <h3>{{ currentAuction.item }}</h3>
+            <p class="description">{{ currentAuction.description }}</p>
+            <p>Current Bid: ${{ currentAuction.currentBid }}</p>
+            <p>
+              Highest Bidder:
+              <span id="highestBidder"
+                >{{ currentAuction.highestBidder || 'None' }}</span
+              >
+            </p>
+            <p v-if="currentAuction.status === 'pending'">
+              Status: Waiting to Start
+            </p>
+            <p v-else-if="currentAuction.status === 'active'">
+              Time Left: {{ timeLeft }}
+            </p>
+            <p v-else class="winner">
+              Auction Ended! Winner: {{ currentAuction.highestBidder || 'None'
+              }}
+            </p>
+            <div v-if="currentAuction.status === 'active'">
+              <input v-model="bidAmount" type="number" placeholder="Your bid" />
+              <button @click="placeBid(currentAuction.id)">Place Bid</button>
+              <button
+                v-if="isAdmin"
+                @click="endAuction(currentAuction.id)"
+                class="admin-btn"
+              >
+                End Auction
+              </button>
+            </div>
+            <div v-else-if="currentAuction.status === 'pending' && isAdmin">
+              <button
+                @click="startAuction(currentAuction.id)"
+                class="admin-btn"
+              >
+                Start Auction
+              </button>
+            </div>
+          </div>
+
+          <button
+            class="nav-btn next"
+            @click="nextAuction"
+            :disabled="currentIndex === auctions.length - 1"
+          >
+            Next
+          </button>
+        </div>
+        <p v-else>Loading auction items...</p>
+
+        <p class="progress" v-if="auctions.length > 0">
+          Item {{ currentIndex + 1 }} of {{ auctions.length }}
+        </p>
+      </div>
+    </div>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

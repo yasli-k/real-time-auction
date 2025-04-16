@@ -1,0 +1,145 @@
+body {
+  font-family: "Georgia", serif;
+  margin: 0;
+  padding: 20px;
+  background-color: #f5f1e9;
+  text-align: center;
+}
+
+#app {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.auction {
+  border: 2px solid #8b1e3f;
+  padding: 15px;
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+  width: 100%;
+}
+
+.auction img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 5px;
+  margin: 0 auto 15px;
+  display: block;
+  border: 1px solid #d4a017;
+}
+
+input,
+button {
+  padding: 10px;
+  margin: 8px auto;
+  width: 100%;
+  max-width: 300px;
+  box-sizing: border-box;
+  font-family: "Georgia", serif;
+  display: block;
+}
+
+button {
+  background-color: #d4a017;
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #b88c14;
+}
+
+.slider {
+  position: relative;
+  overflow: hidden;
+  padding: 0 50px;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 70px;
+  background-color: #8b1e3f;
+  padding: 10px;
+}
+
+.nav-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.prev {
+  left: 0;
+}
+
+.next {
+  right: 0;
+  margin-left: -60px;
+}
+
+.status,
+.progress {
+  font-size: 0.9em;
+  color: #d4a017;
+  margin: 10px 0;
+  font-weight: bold;
+}
+
+.winner {
+  font-size: 1.1em;
+  color: #d4a017;
+  font-weight: bold;
+}
+
+.win-message {
+  font-size: 1.1em;
+  color: #d4a017;
+  background-color: #8b1e3f;
+  padding: 10px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+.admin-btn {
+  background-color: #8b1e3f;
+}
+
+.admin-btn:hover {
+  background-color: #6b1730;
+}
+
+h2,
+h3 {
+  color: #8b1e3f;
+  margin: 15px 0;
+}
+
+p {
+  color: #333333;
+  margin: 8px 0;
+}
+
+#highestBidder {
+  font-weight: bold;
+  color: #8b1e3f;
+}
+
+.auction p.description {
+  font-style: italic;
+  color: #8b1e3f;
+}
+
+@media (max-width: 600px) {
+  .nav-btn {
+    width: 70px;
+  }
+  .slider {
+    padding: 0 40px;
+  }
+}
