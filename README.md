@@ -6,7 +6,7 @@ This project is a **real-time auction web application** built using **Vue.js** a
 
 Scan the QR code below to view the app:
 
-![Auction QR Code](auction.png)
+![Auction QR Code](./auction.png)
 
 ---
 
@@ -35,13 +35,11 @@ Scan the QR code below to view the app:
 
 ## 📁 Project Structure
 
-```bash
 - `index.html`: Main HTML file with the auction interface.
 - `app.js`: Vue.js application logic for frontend interactivity and WebSocket communication.
 - `style.css`: Custom styles for the application.
 - `index.js`: Backend server logic using Express.js and WebSocket.
 - `public/`: Static assets (e.g., images for auction items).
-```
 
 ## Usage
 
@@ -57,4 +55,4 @@ Scan the QR code below to view the app:
 
 Scan the QR code below to access the deployed application:
 
-![QR Code](auction.png)
+![QR Code](./auction.png)
